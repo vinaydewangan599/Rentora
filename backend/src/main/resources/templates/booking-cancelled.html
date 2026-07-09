@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Booking Cancelled — Rentora</title>
+    <style>
+        body { margin: 0; padding: 0; background: #f5f5f0; font-family: 'Helvetica Neue', Arial, sans-serif; }
+        .wrapper { max-width: 600px; margin: 40px auto; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .header { background: #1a1a1a; padding: 32px 40px; text-align: center; }
+        .header-logo { display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .logo-icon { width: 40px; height: 40px; background: #ffffff; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; }
+        .logo-text { color: #ffffff; font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+        .logo-sub { color: rgba(255,255,255,0.75); font-size: 12px; }
+        .body { padding: 40px 40px 32px; }
+        .status-badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 5px 14px; border-radius: 999px; margin-bottom: 16px; background: #fef3f2; color: #b42318; border: 1px solid #fecdca; }
+        h1 { color: #111827; font-size: 22px; font-weight: 700; margin: 0 0 12px; }
+        p { color: #4b5563; font-size: 15px; line-height: 1.7; margin: 0 0 20px; }
+        .item-card { display: flex; gap: 16px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px; margin: 0 0 24px; align-items: center; }
+        .item-img { width: 72px; height: 72px; border-radius: 8px; object-fit: cover; background: #e5e7eb; flex-shrink: 0; filter: grayscale(40%); opacity: 0.85; }
+        .item-title { font-size: 16px; font-weight: 700; color: #111827; margin: 0 0 4px; text-decoration: line-through; text-decoration-color: #d1d5db; }
+        .item-ref { font-size: 12px; color: #9ca3af; margin: 0; }
+        .details-table { width: 100%; border-collapse: collapse; margin: 0 0 24px; }
+        .details-table td { padding: 8px 0; font-size: 14px; color: #374151; border-bottom: 1px solid #f3f4f6; }
+        .details-table td:first-child { color: #6b7280; width: 45%; }
+        .details-table td:last-child { text-align: right; font-weight: 600; color: #111827; }
+        .btn { display: inline-block; background: #1a1a1a; color: #ffffff !important; text-decoration: none; padding: 14px 32px; border-radius: 8px; font-size: 15px; font-weight: 600; margin: 8px 0 8px; }
+        .divider { border: none; border-top: 1px solid #e5e7eb; margin: 24px 0; }
+        .footer { background: #f9fafb; padding: 24px 40px; text-align: center; }
+        .footer p { font-size: 12px; color: #9ca3af; margin: 0; line-height: 1.6; }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <div class="header">
+        <div class="header-logo">
+            <span class="logo-icon">🏠</span>
+            <div>
+                <div class="logo-text">Rentora</div>
+                <div class="logo-sub">Rent Everything, Anytime</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="body">
+        <span class="status-badge">✕ Booking Cancelled</span>
+
+        <h1>Hi <span th:text="${recipientName}">there</span>, this booking has been cancelled</h1>
+
+        <p th:if="${recipientRole == 'renter' and cancelledByRole == 'renter'}">You cancelled this booking. No further action is needed — any applicable refund (for online payments) will be processed back to your original payment method.</p>
+        <p th:if="${recipientRole == 'renter' and cancelledByRole == 'host'}">Unfortunately, the host has cancelled this booking. If you already made an online payment, a refund will be processed back to your original payment method.</p>
+        <p th:if="${recipientRole == 'host' and cancelledByRole == 'renter'}">The renter has cancelled this booking. The dates have been released and are now available again on your listing.</p>
+        <p th:if="${recipientRole == 'host' and cancelledByRole == 'host'}">You cancelled this booking. The dates have been released and are now available again on your listing.</p>
+
+        <div class="item-card">
+            <img th:if="${listingImageUrl}" th:src="${listingImageUrl}" class="item-img" alt="" />
+            <div>
+                <p class="item-title" th:text="${listingTitle}">Item Title</p>
+                <p class="item-ref">Booking #<span th:text="${bookingId}">0000</span></p>
+            </div>
+        </div>
+
+        <table class="details-table">
+            <tr><td>Check-in</td><td th:text="${checkInDate}">2026-01-01</td></tr>
+            <tr><td>Check-out</td><td th:text="${checkOutDate}">2026-01-05</td></tr>
+            <tr><td>Total value</td><td>₹<span th:text="${totalAmount}">0.00</span></td></tr>
+        </table>
+
+        <div style="text-align:center;">
+            <a th:href="${dashboardUrl}" class="btn" th:text="${recipientRole == 'host'} ? 'View My Listings' : 'Browse More Listings'">View</a>
+        </div>
+
+        <hr class="divider" />
+        <p style="font-size:13px; color:#6b7280;">Questions about this cancellation? Reach out through your Rentora account.</p>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 Rentora. All rights reserved.</p>
+    </div>
+</div>
+</body>
+</html>

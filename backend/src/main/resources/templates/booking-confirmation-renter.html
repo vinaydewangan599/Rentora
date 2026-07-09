@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Rentora booking</title>
+    <style>
+        body { margin: 0; padding: 0; background: #f5f5f0; font-family: 'Helvetica Neue', Arial, sans-serif; }
+        .wrapper { max-width: 600px; margin: 40px auto; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .header { background: #1a6b3a; padding: 32px 40px; text-align: center; }
+        .header-logo { display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .logo-icon { width: 40px; height: 40px; background: #ffffff; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; }
+        .logo-text { color: #ffffff; font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+        .logo-sub { color: rgba(255,255,255,0.75); font-size: 12px; }
+        .body { padding: 40px 40px 32px; }
+        h1 { color: #111827; font-size: 22px; font-weight: 700; margin: 0 0 12px; }
+        p { color: #4b5563; font-size: 15px; line-height: 1.7; margin: 0 0 20px; }
+        .status-badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 5px 14px; border-radius: 999px; margin-bottom: 16px; }
+        .status-confirmed { background: #f0fdf4; color: #1a6b3a; border: 1px solid #bbf7d0; }
+        .status-pending { background: #fffaeb; color: #93370d; border: 1px solid #fedf89; }
+        .item-card { display: flex; gap: 16px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px; margin: 0 0 24px; align-items: center; }
+        .item-img { width: 72px; height: 72px; border-radius: 8px; object-fit: cover; background: #e5e7eb; flex-shrink: 0; }
+        .item-title { font-size: 16px; font-weight: 700; color: #111827; margin: 0 0 4px; }
+        .item-ref { font-size: 12px; color: #9ca3af; margin: 0; }
+        .details-table { width: 100%; border-collapse: collapse; margin: 0 0 24px; }
+        .details-table td { padding: 8px 0; font-size: 14px; color: #374151; border-bottom: 1px solid #f3f4f6; }
+        .details-table td:first-child { color: #6b7280; width: 45%; }
+        .details-table td:last-child { text-align: right; font-weight: 600; color: #111827; }
+        .price-table { width: 100%; border-collapse: collapse; background: #f9fafb; border-radius: 10px; padding: 16px; margin: 0 0 24px; }
+        .price-table td { padding: 6px 16px; font-size: 14px; color: #4b5563; }
+        .price-table td:last-child { text-align: right; }
+        .price-table .total-row td { font-size: 16px; font-weight: 800; color: #101828; border-top: 1px solid #e5e7eb; padding-top: 12px; }
+        .btn { display: inline-block; background: #1a6b3a; color: #ffffff !important; text-decoration: none; padding: 14px 32px; border-radius: 8px; font-size: 15px; font-weight: 600; margin: 8px 0 8px; }
+        .divider { border: none; border-top: 1px solid #e5e7eb; margin: 24px 0; }
+        .footer { background: #f9fafb; padding: 24px 40px; text-align: center; }
+        .footer p { font-size: 12px; color: #9ca3af; margin: 0; line-height: 1.6; }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <div class="header">
+        <div class="header-logo">
+            <span class="logo-icon">🏠</span>
+            <div>
+                <div class="logo-text">Rentora</div>
+                <div class="logo-sub">Rent Everything, Anytime</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="body">
+        <span th:if="${status == 'CONFIRMED'}" class="status-badge status-confirmed">✓ Booking Confirmed</span>
+        <span th:if="${status == 'PENDING'}" class="status-badge status-pending">⏳ Awaiting Host Confirmation</span>
+
+        <h1 th:if="${status == 'CONFIRMED'}">Your booking is confirmed!</h1>
+        <h1 th:if="${status == 'PENDING'}">We've received your booking request</h1>
+
+        <p th:if="${status == 'CONFIRMED'}">Hi <strong th:text="${renterFullName}">there</strong>, great news — your rental is all set. Here are your booking details.</p>
+        <p th:if="${status == 'PENDING'}">Hi <strong th:text="${renterFullName}">there</strong>, thanks for booking with Rentora! Your host still needs to confirm this booking (usually within a few hours) before it's finalized. We'll email you as soon as that happens.</p>
+
+        <div class="item-card">
+            <img th:if="${listingImageUrl}" th:src="${listingImageUrl}" class="item-img" alt="" />
+            <div>
+                <p class="item-title" th:text="${listingTitle}">Item Title</p>
+                <p class="item-ref">Booking #<span th:text="${bookingId}">0000</span> · Hosted by <span th:text="${hostFullName}">Host Name</span></p>
+            </div>
+        </div>
+
+        <table class="details-table">
+            <tr><td>Check-in</td><td th:text="${checkInDate}">2026-01-01</td></tr>
+            <tr><td>Check-out</td><td th:text="${checkOutDate}">2026-01-05</td></tr>
+            <tr><td>Pick-up time</td><td th:text="${pickupTime}">10:00 AM</td></tr>
+            <tr><td>Drop-off time</td><td th:text="${dropoffTime}">10:00 AM</td></tr>
+            <tr th:if="${deliveryMethod == 'SELF_PICKUP'}"><td>Location</td><td th:text="${pickupLocation}">Pickup address</td></tr>
+            <tr th:if="${deliveryMethod == 'HOME_DELIVERY'}"><td>Delivery to</td><td th:text="${deliveryAddress}">Delivery address</td></tr>
+        </table>
+
+        <table class="price-table">
+            <tr class="total-row"><td>Total Paid</td><td>₹<span th:text="${totalAmount}">0.00</span></td></tr>
+            <tr><td>Payment method</td><td th:text="${paymentMethod == 'COD'} ? 'Cash on Delivery' : 'Paid Online'">Payment</td></tr>
+        </table>
+
+        <div style="text-align:center;">
+            <a th:href="${dashboardUrl}" class="btn">View Booking</a>
+        </div>
+
+        <hr class="divider" />
+        <p style="font-size:13px; color:#6b7280;">Need to make changes? You can view or cancel this booking anytime from your Rentora account.</p>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 Rentora. All rights reserved.<br/>
+            You're receiving this email because you placed a booking on Rentora.</p>
+    </div>
+</div>
+</body>
+</html>

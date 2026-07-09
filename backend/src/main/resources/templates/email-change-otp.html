@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify your new Rentora email</title>
+    <style>
+        body { margin: 0; padding: 0; background: #f5f5f0; font-family: 'Helvetica Neue', Arial, sans-serif; }
+        .wrapper { max-width: 600px; margin: 40px auto; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .header { background: #1a6b3a; padding: 32px 40px; text-align: center; }
+        .header-logo { display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .logo-icon { width: 40px; height: 40px; background: #ffffff; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; }
+        .logo-text { color: #ffffff; font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+        .logo-sub { color: rgba(255,255,255,0.75); font-size: 12px; }
+        .body { padding: 40px 40px 32px; }
+        h1 { color: #111827; font-size: 22px; font-weight: 700; margin: 0 0 12px; }
+        p { color: #4b5563; font-size: 15px; line-height: 1.7; margin: 0 0 20px; }
+        .otp-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 20px; text-align: center; margin: 0 0 24px; }
+        .otp-code { font-size: 36px; font-weight: 800; letter-spacing: 10px; color: #1a6b3a; }
+        .divider { border: none; border-top: 1px solid #e5e7eb; margin: 24px 0; }
+        .footer { background: #f9fafb; padding: 24px 40px; text-align: center; }
+        .footer p { font-size: 12px; color: #9ca3af; margin: 0; line-height: 1.6; }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <div class="header">
+        <div class="header-logo">
+            <span class="logo-icon">🏠</span>
+            <div>
+                <div class="logo-text">Rentora</div>
+                <div class="logo-sub">Rent Everything, Anytime</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="body">
+        <h1>Verify your new email</h1>
+        <p>Hi <strong th:text="${name}">there</strong>,</p>
+        <p>You requested to change the email address linked to your Rentora account. Enter the code below to confirm this new address.</p>
+
+        <div class="otp-box">
+            <span class="otp-code" th:text="${otpCode}">000000</span>
+        </div>
+
+        <p>This code will expire in <strong th:text="${expiryMinutes}">10</strong> minutes. If you didn't request this change, you can safely ignore this email — your account email will stay the same.</p>
+
+        <hr class="divider" />
+        <p style="font-size:13px; color:#6b7280;">For your security, never share this code with anyone, including anyone claiming to be from Rentora.</p>
+    </div>
+
+    <div class="footer">
+        <p>© 2025 Rentora. All rights reserved.<br/>
+            You're receiving this email because a Rentora account owner requested to use this address.</p>
+    </div>
+</div>
+</body>
+</html>

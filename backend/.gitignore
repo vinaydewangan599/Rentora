@@ -1,0 +1,23 @@
+# Build files
+target/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Environment files
+.env
+.env.*
+application.properties
+application.yml
+application-local.properties
+application-local.yml
+
+# Logs
+*.log
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+
+# Misc
+HELP.md
