@@ -34,11 +34,11 @@ public class SecurityConfig {
     /* ── Fully public endpoints (no auth at all) ──────────────────────────── */
     private static final String[] PUBLIC_URLS = {
             "/api/v1/auth/**",
+            "/api/v1/geocode/**",
             "/actuator/health",
             "/v3/api-docs/**",
             "/swagger-ui/**"
     };
-
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
