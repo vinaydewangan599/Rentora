@@ -8,8 +8,7 @@ target/
 # Environment files
 .env
 .env.*
-application.properties
-application.yml
+
 application-local.properties
 application-local.yml
 
