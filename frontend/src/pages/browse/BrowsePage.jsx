@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import SearchBar        from "../../components/search/SearchBar";
-import FilterSidebar    from "../../components/browse/FilterSidebar";
+import FilterSidebar from "../../components/browse/FilterSideBar";
 import ListingGrid      from "../../components/browse/ListingGrid";
 import listingService   from "../../services/listingService";
 
