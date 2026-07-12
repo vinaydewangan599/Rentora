@@ -94,7 +94,7 @@ export const becomeHost = createAsyncThunk(
   'auth/becomeHost',
   async (formData, { rejectWithValue }) => {
     try {
-      return await hostService.registerHost(formData)
+       return await hostService.registerAsHost(formData)
       // Returns: { accessToken, refreshToken, expiresIn, user: { role: 'HOST', ... } }
     } catch (err) {
       return rejectWithValue(
